@@ -1,0 +1,23 @@
+# OUR PEOPLE API routing (Apache + mod_rewrite)
+# MultiViews must stay off: extensionless routes (e.g. /auth/login) would otherwise be
+# resolved by mod_negotiation, which can return 406 without CORS headers.
+Options -Indexes -MultiViews
+DirectorySlash Off
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteOptions AllowNoSlash
+
+    # Pass the Authorization header through to PHP (needed on some Apache/PHP setups)
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Route every request that is not the front controller itself to index.php
+    RewriteCond %{REQUEST_URI} !/index\.php$
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>

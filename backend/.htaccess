@@ -1,0 +1,16 @@
+# OUR PEOPLE backend: only /api and /uploads are web-accessible.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteOptions AllowNoSlash
+    RewriteRule ^(config|middleware|services|database|utils|vendor|storage)(/|$) - [F,L]
+    RewriteRule ^(bootstrap\.php|composer\.(json|lock)|\.env.*)$ - [F,L]
+</IfModule>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+<FilesMatch "\.(sql|log|md|lock|ini)$">
+    Require all denied
+</FilesMatch>

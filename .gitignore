@@ -1,0 +1,27 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Dependencies and builds
+node_modules/
+dist/
+backend/vendor/
+
+# Runtime data (may contain personal information)
+backend/storage/logs/*
+backend/storage/mail/*
+backend/storage/sandbox/*
+!backend/storage/**/.gitkeep
+backend/uploads/*/*
+!backend/uploads/*/.gitkeep
+
+# Database dumps and local files
+*.dump
+*.backup
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/

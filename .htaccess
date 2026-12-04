@@ -1,0 +1,8 @@
+# The project folder sits inside Apache's web root. Only backend/api and backend/uploads
+# may be reached over HTTP; source code, configuration and documentation are blocked.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule !^backend/(api|uploads)(/|$) - [F,L]
+</IfModule>
